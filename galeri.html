@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Wisata</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7fafc;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            margin: 0 0.8rem;
+        }
+
+        nav a:hover {
+            color: #555;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-top: 2rem;
+            color: #333;
+        }
+
+        /* --- Galeri --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            background-color: white;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-container span {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 0.5em;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .image-container:hover span {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="text-2xl font-bold">Wisata Daerah Bogor</a>
+            <div>
+                <a href="/">Beranda</a>
+                <a href="destinasi.html">Destinasi</a>
+                <a href="galeri.html">Galeri</a>
+                <a href="kontak.html">Kontak</a>
+            </div>
+        </nav>
+    </header>
+
+    <h1>Galeri Wisata</h1>
+
+    <div class="gallery">
+        <div class="image-container">
+            <img src="img/bogor7.jpg" alt="Bogor 1">
+            <span>Kebun Teh Gunung Mas</span>
+        </div>
+        <div class="image-container">
+            <img src="img/bogor8.jpg" alt="Bogor 2">
+            <span>Air Terjun Bogor</span>
+        </div>
+        <div class="image-container">
+            <img src="img/bogor15.jpg" alt="Bogor 3">
+            <span>Kebun Raya Bogor</span>
+        </div>
+        <div class="image-container">
+            <img src="img/bogor16.jpg" alt="Bogor 4">
+            <span>Kebun Raya Bogor</span>
+        </div>
+        <div class="image-container">
+            <img src="img/bogor17.jpg" alt="Bogor 5">
+            <span>Hutan Pinus Gunung Pancar,Bogor</span>
+        </div>
+        <div class="image-container">
+            <img src="img/bogor18.jpg" alt="Bogor 6">
+            <span>Taman Bunga</span>
+        </div>
+        <div class="image-container">
+            <img src="img/bogor19.jpg" alt="Bogor 7">
+            <span>The Little Venice Kota Bunga</span>
+        </div>
+        <div class="image-container">
+            <img src="img/bogor2.jpg" alt="Bogor 8">
+            <span>Glamping Lakeside Rancabali</span>
+        </div>
+        <div class="image-container">
+            <img src="img/bogor21.jpg" alt="Bogor 9">
+            <span>Kampung Eropa,Bogor</span>
+        </div>
+    </div>
+</body>
+</html>

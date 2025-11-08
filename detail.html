@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Destinasi</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body { background-color: #f8f9fa; }
+    .detail-img { width: 100%; border-radius: 10px; height: 350px; object-fit: cover; }
+    footer { background-color: #343a40; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container py-5" id="detailContainer"></div>
+
+  <footer class="py-4 text-center">
+    <p>&copy; 2025 Wisata Daerah Bogor. Hak cipta dilindungi.</p>
+  </footer>
+
+  <script>
+    // Data destinasi
+    const destinasi = [
+      {id:1, judul:"Puncak Bogor", img:"img/bogor5.jpg", deskripsi:"Puncak Bogor menampilkan hamparan bukit hijau dan udara sejuk pegunungan.", detail:"Kawasan ini terkenal dengan kebun teh, vila, dan tempat makan khas Sunda. Waktu terbaik berkunjung adalah pagi hari untuk menikmati udara segar."},
+      {id:2, judul:"Air Terjun Curug Nangka", img:"img/bogor24.webp", deskripsi:"Curug Nangka dikelilingi hutan pinus dengan udara pegunungan yang sejuk.", detail:"Terletak di kaki Gunung Salak, cocok untuk hiking dan berfoto. Tersedia fasilitas parkir dan warung makan di sekitar lokasi."},
+      {id:3, judul:"Kebun Teh", img:"img/bogor6.jpeg", deskripsi:"Hamparan kebun teh hijau menenangkan cocok untuk tea walk dan berfoto.", detail:"Wisatawan bisa melihat proses pembuatan teh dan mencicipinya langsung. Banyak spot foto Instagramable di area ini."},
+      {id:4, judul:"Soto Mie Bogor", img:"img/bogor12.webp", deskripsi:"Kuah bening kaya rempah, mie kuning lembut dan risol renyah khas Bogor.", detail:"Soto mie Bogor menjadi kuliner wajib saat berkunjung. Rasanya gurih segar dengan aroma daun bawang dan jeruk nipis."},
+      {id:5, judul:"Soto Bogor", img:"img/bogor13.webp", deskripsi:"Sup kuah santan kuning gurih dengan daging, kikil dan emping.", detail:"Rasa gurih santan dan segarnya jeruk limau membuat kuliner ini unik dibanding soto dari daerah lain."},
+      {id:6, judul:"Gado-Gado", img:"img/bogor14.jpg", deskripsi:"Salad khas Indonesia dengan sayur rebus, tahu, tempe dan saus kacang.", detail:"Biasanya disajikan dengan kerupuk dan lontong, cocok untuk makanan sehat di siang hari."},
+      {id:7, judul:"Angklung Gubrak Bogor", img:"img/bogor11.jpg", deskripsi:"Alat musik bambu tradisional khas Bogor dari Kampung Cipining.", detail:"Dulu digunakan dalam ritual pertanian menghormati Dewi Padi, kini jadi daya tarik wisata budaya Bogor."},
+      {id:8, judul:"Tari Merak Bogor", img:"img/bogor10.webp", deskripsi:"Tarian indah menggambarkan keanggunan burung merak dengan kostum warna-warni.", detail:"Tarian ini biasanya ditampilkan untuk penyambutan tamu dan acara budaya Jawa Barat.",Lokasi:"Bogor,Jawa Barat"}
+    ];
+
+    // Ambil parameter id dari URL
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get("id"));
+    const data = destinasi.find(d => d.id === id);
+
+    if (data) {
+      document.getElementById("detailContainer").innerHTML = `
+        <div class="bg-white p-4 shadow rounded">
+          <h2 class="text-center mb-3">${data.judul}</h2>
+          <img src="${data.img}" alt="${data.judul}" class="detail-img mb-4">
+          <p class="lead">${data.deskripsi}</p>
+          <p>${data.detail}</p>
+
+          <!-- Tombol info cuaca -->
+          <button class="btn btn-info mb-3" onclick="tampilkanCuaca()">🌦️ Lihat Info Cuaca</button>
+          <p id="infoCuaca" class="font-weight-bold text-primary"></p>
+
+          <!-- Kalkulator biaya perjalanan -->
+          <div class="mt-4 p-3 border rounded bg-light">
+            <h5>💰 Kalkulator Estimasi Biaya Perjalanan</h5>
+            <div class="form-group mt-3">
+              <label for="jarak">Jarak (km):</label>
+              <input type="number" id="jarak" class="form-control" placeholder="Masukkan jarak perjalanan">
+            </div>
+            <div class="form-group">
+              <label for="transportasi">Pilih Transportasi:</label>
+              <select id="transportasi" class="form-control">
+                <option value="">-- Pilih --</option>
+                <option value="mobil">Mobil</option>
+                <option value="motor">Motor</option>
+                <option value="angkot">Angkot</option>
+              </select>
+            </div>
+            <button class="btn btn-success" onclick="hitungBiaya()">Hitung Biaya</button>
+            <p id="hasilBiaya" class="mt-3 font-weight-bold text-success"></p>
+          </div>
+
+          <a href="destinasi.html" class="btn btn-secondary mt-4">← Kembali ke Daftar</a>
+        </div>
+      `;
+    } else {
+      document.getElementById("detailContainer").innerHTML = `
+        <div class="alert alert-danger text-center">Data destinasi tidak ditemukan!</div>
+      `;
+    }
+
+    // Fungsi tampilkan cuaca acak
+    function tampilkanCuaca() {
+      const cuaca = ["Cerah", "Berawan", "Hujan Ringan", "Hujan Lebat", "Berkabut", "Cerah Berawan"];
+      const randomCuaca = cuaca[Math.floor(Math.random() * cuaca.length)];
+      document.getElementById("infoCuaca").textContent = "Status Cuaca Saat Ini: " + randomCuaca;
+    }
+
+    // Fungsi hitung estimasi biaya perjalanan
+    function hitungBiaya() {
+      const jarak = parseFloat(document.getElementById("jarak").value);
+      const transportasi = document.getElementById("transportasi").value;
+
+      if (!jarak || !transportasi) {
+        alert("Harap isi jarak dan pilih transportasi terlebih dahulu!");
+        return;
+      }
+
+      let biayaPerKm = 0;
+      if (transportasi === "mobil") biayaPerKm = 3000;
+      else if (transportasi === "motor") biayaPerKm = 1500;
+      else if (transportasi === "angkot") biayaPerKm = 2000;
+
+      const total = jarak * biayaPerKm;
+      document.getElementById("hasilBiaya").textContent = "Estimasi biaya perjalanan: Rp " + total.toLocaleString();
+    }
+  </script>
+</body>
+</html>

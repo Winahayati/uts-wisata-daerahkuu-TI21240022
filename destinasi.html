@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinasi Wisata </title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body { background-color: #f8f9fa; }
+    .card-img-top { height: 200px; object-fit: cover; }
+    footer { background-color: #343a40; color: #fff; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/">Wisata Daerah Bogor</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item active"><a class="nav-link" href="destinasi.html">Destinasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <h1 class="text-center mb-4">Destinasi Wisata</h1>
+    <div class="row" id="destinasiContainer"></div>
+  </div>
+
+  <footer class="py-4 text-center">
+    <p>&copy; 2025 Wisata Daerah Bogor. Hak cipta dilindungi.</p>
+  </footer>
+
+  <script>
+    const destinasi = [
+      {id:1, judul:"Puncak Bogor", img:"img/bogor5.jpg", deskripsi:"Puncak Bogor menampilkan hamparan bukit hijau dan udara sejuk pegunungan."},
+      {id:2, judul:"Air Terjun Curug Nangka", img:"img/bogor24.webp", deskripsi:"Curug Nangka dikelilingi hutan pinus dengan udara pegunungan yang sejuk."},
+      {id:3, judul:"Kebun Teh", img:"img/bogor6.jpeg", deskripsi:"Hamparan kebun teh hijau menenangkan cocok untuk tea walk dan berfoto."},
+      {id:4, judul:"Soto Mie Bogor", img:"img/bogor12.webp", deskripsi:"Kuah bening kaya rempah, mie kuning lembut dan risol renyah khas Bogor."},
+      {id:5, judul:"Soto Bogor", img:"img/bogor13.webp", deskripsi:"Sup kuah santan kuning gurih dengan daging, kikil dan emping."},
+      {id:6, judul:"Gado-Gado", img:"img/bogor14.jpg", deskripsi:"Salad khas Indonesia dengan sayur rebus, tahu, tempe dan saus kacang."},
+      {id:7, judul:"Angklung Gubrak Bogor", img:"img/bogor11.jpg", deskripsi:"Alat musik bambu tradisional khas Bogor dari Kampung Cipining."},
+      {id:8, judul:"Tari Merak Bogor", img:"img/bogor10.webp", deskripsi:"Tarian indah menggambarkan keanggunan burung merak dengan kostum warna-warni."}
+    ];
+
+    const container = document.getElementById('destinasiContainer');
+
+    destinasi.forEach(item => {
+      container.innerHTML += `
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100">
+            <img src="${item.img}" class="card-img-top" alt="${item.judul}">
+            <div class="card-body">
+              <h5 class="card-title">${item.judul}</h5>
+              <p class="card-text">${item.deskripsi}</p>
+              <a href="detail.html?id=${item.id}" class="btn btn-primary mt-2">Lihat Detail</a>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
